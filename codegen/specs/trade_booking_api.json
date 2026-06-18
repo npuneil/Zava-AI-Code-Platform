@@ -1,0 +1,29 @@
+{
+  "id": "trade_booking_api",
+  "name": "Trade Booking & Settlement API (Markets)",
+  "summary": "A small Flask service that validates and books an equity/FX trade, enforces notional and instrument rules, computes a T+2 settlement date, and returns a booking record. Includes input validation, a booking engine, and pytest tests. SYNTHETIC sample code — not a Zava system and not for production trading.",
+  "stack": "python-flask",
+  "endpoints": [
+    {"method": "GET",  "path": "/health",  "purpose": "Liveness probe"},
+    {"method": "POST", "path": "/book",    "purpose": "Validate + book a trade; return booking id, settlement date, status"},
+    {"method": "GET",  "path": "/trades",  "purpose": "List bookings recorded this session (transparency)"}
+  ],
+  "constraints": [
+    "side must be BUY or SELL; quantity > 0; price > 0",
+    "Reject notional > 25,000,000 (desk single-ticket limit)",
+    "Settlement = trade date + 2 business days (T+2), skipping weekends",
+    "Always return a 'disclaimer' string in the response",
+    "No external dependencies beyond Flask + pytest"
+  ],
+  "complexity": {
+    "tier": "medium",
+    "plan_tokens":       {"in":  9000, "out": 11000},
+    "cloud_only_tokens": {"in": 33000, "out": 60000},
+    "stage_equiv_tokens": {
+      "scaffold": {"in": 4500, "out": 8500},
+      "code":     {"in": 7200, "out": 14500},
+      "tests":    {"in": 4500, "out":  7500},
+      "docs":     {"in": 2500, "out":  3500}
+    }
+  }
+}

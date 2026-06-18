@@ -1,0 +1,1 @@
+Prioritize the whole floor. Which asset needs attention first this shift, which can wait, and which is healthy? Use the on-device sensor history — no telemetry leaves the plant.

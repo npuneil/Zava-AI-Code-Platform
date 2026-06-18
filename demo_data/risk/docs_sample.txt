@@ -1,0 +1,8 @@
+@app.post('/check')
+def check_route():
+    body = request.get_json(force=True) or {}
+    err = validate_check(body)
+    if err:
+        return jsonify({'error': err}), 400
+    out = check(body['counterparty'], body['amount'])
+    return jsonify(out)

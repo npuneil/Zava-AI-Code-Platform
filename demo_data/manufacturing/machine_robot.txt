@@ -1,0 +1,1 @@
+Inspect robot-arm-01. The J3 joint has been throwing intermittent torque warnings — give me an on-device read across all joints and your recommended next move.

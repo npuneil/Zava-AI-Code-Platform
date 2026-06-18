@@ -1,0 +1,26 @@
+{
+  "project": "Trade Booking & Settlement API (Markets)",
+  "stack": "python-flask",
+  "files": [
+    {"path": "app.py", "purpose": "Flask app: /health, /book, /trades; wires validation + booking engine; always appends disclaimer."},
+    {"path": "booking.py", "purpose": "Booking engine: notional + single-ticket limit checks, T+2 settlement-date calc, booking record builder."},
+    {"path": "validation.py", "purpose": "Reject malformed tickets; enforce side/quantity/price/notional rules; coerce types."},
+    {"path": "store.py", "purpose": "In-memory booking store (bounded deque) for /trades transparency."},
+    {"path": "tests/test_booking.py", "purpose": "pytest: T+2 weekend skip, notional limit breach -> 400, happy booking shape."},
+    {"path": "tests/test_app.py", "purpose": "pytest Flask client: /book happy + error shapes, /trades returns list."},
+    {"path": "README.md", "purpose": "Setup, run, curl examples, SYNTHETIC-only disclaimer."}
+  ],
+  "endpoints": [
+    {"method": "POST", "path": "/book",
+     "request_shape": {"symbol": "string", "side": "BUY|SELL", "quantity": "int>0", "price": "float>0", "trade_date": "YYYY-MM-DD", "counterparty": "string"},
+     "response_shape": {"booking_id": "string", "notional": "float", "settlement_date": "YYYY-MM-DD", "status": "BOOKED|REJECTED", "disclaimer": "string"}}
+  ],
+  "validation_rules": [
+    "side in {BUY, SELL}",
+    "quantity > 0 and price > 0",
+    "notional = quantity * price <= 25,000,000",
+    "trade_date is an ISO date",
+    "symbol and counterparty must be non-empty"
+  ],
+  "notes": "Settlement engine: add 2 business days to trade_date, skipping Saturday/Sunday (no holiday calendar in this sample). Notional over the 25M single-ticket limit returns status REJECTED with a reason. Always append disclaimer string."
+}

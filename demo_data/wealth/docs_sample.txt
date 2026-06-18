@@ -1,0 +1,8 @@
+@app.post('/rebalance')
+def rebalance_route():
+    body = request.get_json(force=True) or {}
+    err = validate_rebalance(body)
+    if err:
+        return jsonify({'error': err}), 400
+    out = rebalance(body['model_id'], body['holdings'])
+    return jsonify(out)

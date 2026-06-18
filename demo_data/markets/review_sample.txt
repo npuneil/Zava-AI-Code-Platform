@@ -1,0 +1,9 @@
+API_KEY = 'sk-live-7f3c9d2a1b8e4f60'   # prod booking key
+
+
+@app.post('/book')
+def book():
+    body = request.get_json()
+    trade = store.book(body)
+    print('booked', body['counterparty'], body['notional'])
+    return jsonify(trade)

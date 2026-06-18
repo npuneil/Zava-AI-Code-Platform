@@ -1,0 +1,1 @@
+Analyze asset cnc-mill-01. Walk me through what the on-device AI is seeing on the spindle channel, classify the risk, and recommend the action this shift.

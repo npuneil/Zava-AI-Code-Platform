@@ -1,0 +1,1 @@
+Open a Field Service work order for hyd-press-01. Customer is Lone Star Stamping — auto-attach their 360 record and route to the nearest tech.

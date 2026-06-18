@@ -1,0 +1,2 @@
+def breach(current_exposure, amount, limit):
+    return current_exposure + amount > limit

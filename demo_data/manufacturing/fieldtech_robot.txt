@@ -1,0 +1,1 @@
+Robot arm J3 is throwing intermittent torque-limit errors — sometimes mid-cycle, sometimes on the home move. Position repeatability still inside spec. What should I check first before swapping the harmonic drive?

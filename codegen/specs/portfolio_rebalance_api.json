@@ -1,0 +1,29 @@
+{
+  "id": "portfolio_rebalance_api",
+  "name": "Portfolio Rebalance API (Asset & Wealth Mgmt)",
+  "summary": "A small Flask service that compares a client portfolio's current weights against a model-portfolio target, flags positions that drift beyond a tolerance band, and proposes buy/sell trades to bring the book back to target. Includes input validation, a drift/rebalance engine, and pytest tests. SYNTHETIC sample code — not a Zava system and not investment advice.",
+  "stack": "python-flask",
+  "endpoints": [
+    {"method": "GET",  "path": "/health",     "purpose": "Liveness probe"},
+    {"method": "GET",  "path": "/models",     "purpose": "Return available model portfolios + target weights (transparency)"},
+    {"method": "POST", "path": "/rebalance",  "purpose": "Compute drift vs target and propose rebalancing trades"}
+  ],
+  "constraints": [
+    "Unknown model_id -> 400",
+    "holdings values must be >= 0 and total > 0",
+    "Flag a position when |current_weight - target_weight| > tolerance (default 0.05)",
+    "Proposed trades net to ~0 cash (sells fund buys); round to 2 decimals",
+    "No external dependencies beyond Flask + pytest"
+  ],
+  "complexity": {
+    "tier": "medium",
+    "plan_tokens":       {"in":  9200, "out": 11200},
+    "cloud_only_tokens": {"in": 34000, "out": 61000},
+    "stage_equiv_tokens": {
+      "scaffold": {"in": 4600, "out": 8700},
+      "code":     {"in": 7400, "out": 14800},
+      "tests":    {"in": 4600, "out":  7700},
+      "docs":     {"in": 2600, "out":  3600}
+    }
+  }
+}

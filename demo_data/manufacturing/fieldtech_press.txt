@@ -1,0 +1,1 @@
+Hydraulic press is losing pressure between cycles — oil temp is high and the cycle is taking 0.4s longer than nominal. Reservoir level looks low on the sight glass. What's the safe sequence here?

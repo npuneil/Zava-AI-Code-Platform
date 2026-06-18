@@ -1,0 +1,24 @@
+{
+  "project": "Portfolio Rebalance API (Asset & Wealth Mgmt)",
+  "stack": "python-flask",
+  "files": [
+    {"path": "app.py", "purpose": "Flask app: /health, /models, /rebalance; wires validation + rebalance engine; always appends disclaimer."},
+    {"path": "models.py", "purpose": "Model-portfolio registry: target weights per model_id + tolerance band."},
+    {"path": "rebalance.py", "purpose": "Drift/rebalance engine: current weights, drift flags, proposed buy/sell trades that net to ~0 cash."},
+    {"path": "validation.py", "purpose": "Reject malformed requests; require known model_id; non-negative holdings; positive total."},
+    {"path": "tests/test_rebalance.py", "purpose": "pytest: on-target -> no trades, drifted -> proposes offsetting trades, weights sum to 1."},
+    {"path": "tests/test_app.py", "purpose": "pytest Flask client: /rebalance happy + error shapes, /models returns registry."},
+    {"path": "README.md", "purpose": "Setup, run, curl examples, SYNTHETIC-only disclaimer."}
+  ],
+  "endpoints": [
+    {"method": "POST", "path": "/rebalance",
+     "request_shape": {"model_id": "string", "holdings": {"<symbol>": "market_value_float>=0"}, "tolerance": "float (optional, default 0.05)"},
+     "response_shape": {"model_id": "string", "total_value": "float", "drift": [{"symbol": "string", "current_weight": "float", "target_weight": "float", "delta": "float"}], "proposed_trades": [{"symbol": "string", "action": "BUY|SELL", "amount": "float"}], "disclaimer": "string"}}
+  ],
+  "validation_rules": [
+    "model_id must exist in the registry",
+    "holdings is a non-empty object of symbol -> value >= 0",
+    "sum of holdings values > 0"
+  ],
+  "notes": "Engine: current_weight = value / total. For each model symbol compute delta = current_weight - target_weight; flag when |delta| > tolerance. Proposed trade amount = -delta * total (SELL when overweight, BUY when underweight). Buys and sells net to ~0. Always append disclaimer string."
+}

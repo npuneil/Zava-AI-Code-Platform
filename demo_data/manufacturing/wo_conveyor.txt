@@ -1,0 +1,1 @@
+Generate a work order for conveyor-01 — belt tracking + motor amperage drift — and sync it to Dynamics 365 Field Service.

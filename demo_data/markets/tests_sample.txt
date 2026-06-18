@@ -1,0 +1,6 @@
+def notional(quantity, price):
+    return quantity * price
+
+
+def within_single_ticket_limit(quantity, price, limit=25_000_000):
+    return notional(quantity, price) <= limit

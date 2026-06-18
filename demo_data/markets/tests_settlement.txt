@@ -1,0 +1,11 @@
+from datetime import date, timedelta
+
+
+def settlement_date(trade_date, days=2):
+    """Add T+`days` business days, skipping Saturdays and Sundays."""
+    cur, added = trade_date, 0
+    while added < days:
+        cur += timedelta(days=1)
+        if cur.weekday() < 5:
+            added += 1
+    return cur

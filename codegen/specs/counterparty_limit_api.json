@@ -1,0 +1,29 @@
+{
+  "id": "counterparty_limit_api",
+  "name": "Counterparty Limit & Exposure Check API (Risk)",
+  "summary": "A small Flask service for pre-trade risk: it checks a proposed trade's notional against a counterparty's remaining credit limit, returns an APPROVE/REJECT decision with the resulting utilisation, and exposes the limit book for transparency. Includes input validation, an exposure engine, and pytest tests. SYNTHETIC sample code — not a Zava system and not risk advice.",
+  "stack": "python-flask",
+  "endpoints": [
+    {"method": "GET",  "path": "/health",  "purpose": "Liveness probe"},
+    {"method": "GET",  "path": "/limits",  "purpose": "Return the counterparty limit book (transparency)"},
+    {"method": "POST", "path": "/check",   "purpose": "Pre-trade limit check; return decision + utilisation"}
+  ],
+  "constraints": [
+    "Unknown counterparty -> 400",
+    "amount must be > 0",
+    "Decision REJECT when current_exposure + amount > limit",
+    "Return utilisation_pct rounded to 1 decimal place",
+    "No external dependencies beyond Flask + pytest"
+  ],
+  "complexity": {
+    "tier": "medium",
+    "plan_tokens":       {"in":  8500, "out": 10500},
+    "cloud_only_tokens": {"in": 31000, "out": 57000},
+    "stage_equiv_tokens": {
+      "scaffold": {"in": 4300, "out": 8000},
+      "code":     {"in": 6800, "out": 13500},
+      "tests":    {"in": 4300, "out":  7200},
+      "docs":     {"in": 2400, "out":  3300}
+    }
+  }
+}

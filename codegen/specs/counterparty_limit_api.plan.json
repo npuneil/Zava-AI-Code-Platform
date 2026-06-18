@@ -1,0 +1,23 @@
+{
+  "project": "Counterparty Limit & Exposure Check API (Risk)",
+  "stack": "python-flask",
+  "files": [
+    {"path": "app.py", "purpose": "Flask app: /health, /limits, /check; wires validation + exposure engine; always appends disclaimer."},
+    {"path": "limits.py", "purpose": "Counterparty limit book + exposure engine: decision, utilisation_pct, headroom calc."},
+    {"path": "validation.py", "purpose": "Reject malformed requests; require known counterparty; amount > 0; coerce types."},
+    {"path": "tests/test_limits.py", "purpose": "pytest: breach -> REJECT, within-limit -> APPROVE, utilisation rounding."},
+    {"path": "tests/test_app.py", "purpose": "pytest Flask client: /check happy + error shapes, /limits returns book."},
+    {"path": "README.md", "purpose": "Setup, run, curl examples, SYNTHETIC-only disclaimer."}
+  ],
+  "endpoints": [
+    {"method": "POST", "path": "/check",
+     "request_shape": {"counterparty": "string", "amount": "float>0"},
+     "response_shape": {"decision": "APPROVE|REJECT", "counterparty": "string", "limit": "float", "current_exposure": "float", "post_trade_exposure": "float", "utilisation_pct": "float", "headroom": "float", "disclaimer": "string"}}
+  ],
+  "validation_rules": [
+    "counterparty must exist in the limit book",
+    "amount > 0",
+    "amount must be numeric"
+  ],
+  "notes": "Exposure engine: post = current_exposure + amount; REJECT when post > limit, else APPROVE. utilisation_pct = round(100 * post / limit, 1). headroom = max(0, limit - post). Limit book is an in-memory dict of synthetic counterparties. Always append disclaimer string."
+}

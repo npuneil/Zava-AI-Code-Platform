@@ -1,0 +1,3 @@
+def check(cp, amount):
+    logging.info('client %s (%s) requested %s', cp.full_name, cp.ssn, amount)
+    return cur + amount <= limit

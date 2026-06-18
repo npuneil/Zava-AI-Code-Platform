@@ -1,0 +1,116 @@
+{
+  "industries": [
+    {
+      "id": "markets",
+      "label": "Markets / Trading Eng.",
+      "icon": "📈",
+      "accent": "#FFD200",
+      "accent_dim": "rgba(255, 210, 0, 0.15)",
+      "tagline": "Booking, pricing, and execution services — generated and governed on-device.",
+      "tabs": [
+        {"id": "tests", "label": "Unit-Test Generator", "icon": "🧪",
+         "blurb": "Paste a trading-desk function — a notional, settlement, or P&L helper — and the on-device co-pilot drafts a pytest suite covering the happy path and the boundary cases. Code never leaves the desk; output is auditable against internal coding standards.",
+         "input_label": "Function / module to test",
+         "input_placeholder": "def settlement_date(trade_date, days=2):\n    # add T+2 business days, skipping weekends\n    ...",
+         "output_kind": "text",
+         "sample_key": "markets_tests_sample",
+         "sample_keys": [
+           {"key": "markets_tests_sample", "label": "Notional + limit check"},
+           {"key": "markets_tests_settlement", "label": "T+2 settlement date"}
+         ]},
+        {"id": "docs", "label": "API Doc Writer", "icon": "📝",
+         "blurb": "Drop a Flask route or service handler and get clean Markdown API docs — purpose, request/response shapes, and a curl example. Onboards new desk engineers faster; nothing is sent to a cloud model.",
+         "input_label": "Route / handler source",
+         "input_placeholder": "@app.post('/book')\ndef book():\n    body = request.get_json(force=True) or {}\n    ...",
+         "output_kind": "text",
+         "sample_key": "markets_docs_sample",
+         "sample_keys": [
+           {"key": "markets_docs_sample", "label": "/book route"}
+         ]},
+        {"id": "review", "label": "Code Review & Compliance", "icon": "🔍",
+         "blurb": "Paste a diff or snippet for a first-pass review against internal coding guidelines — input validation, secret handling, audit trail, and money-precision checks — before it reaches a human reviewer. Augmentation, not automation.",
+         "input_label": "Diff / snippet to review",
+         "input_placeholder": "+ API_KEY = 'sk-live-7f3c...'\n+ @app.post('/book')\n+ def book():\n+     body = request.get_json()\n+     return jsonify(store.book(body))",
+         "output_kind": "text",
+         "sample_key": "markets_review_sample",
+         "sample_keys": [
+           {"key": "markets_review_sample", "label": "Order-booking endpoint"}
+         ]}
+      ]
+    },
+    {
+      "id": "risk",
+      "label": "Risk & Compliance Eng.",
+      "icon": "🛡",
+      "accent": "#4F86C6",
+      "accent_dim": "rgba(79, 134, 198, 0.15)",
+      "tagline": "Controls, limits, and surveillance code — with audit and explainability built in.",
+      "tabs": [
+        {"id": "tests", "label": "Control-Test Generator", "icon": "🧪",
+         "blurb": "Paste a risk control — a limit check, exposure calc, or threshold rule — and the on-device co-pilot generates the pytest cases that prove it breaches and clears correctly. Control evidence stays inside the firm.",
+         "input_label": "Control / rule to test",
+         "input_placeholder": "def breach(current_exposure, amount, limit):\n    return current_exposure + amount > limit",
+         "output_kind": "text",
+         "sample_key": "risk_tests_sample",
+         "sample_keys": [
+           {"key": "risk_tests_sample", "label": "Counterparty limit breach"}
+         ]},
+        {"id": "docs", "label": "API Doc Writer", "icon": "📝",
+         "blurb": "Turn a surveillance or limit-check endpoint into Markdown API docs with request/response shapes and a worked example — the kind of explainable, auditable documentation regulators expect. Runs entirely on-device.",
+         "input_label": "Route / handler source",
+         "input_placeholder": "@app.post('/check')\ndef check_route():\n    body = request.get_json(force=True) or {}\n    ...",
+         "output_kind": "text",
+         "sample_key": "risk_docs_sample",
+         "sample_keys": [
+           {"key": "risk_docs_sample", "label": "/check route"}
+         ]},
+        {"id": "review", "label": "Code Review & Compliance", "icon": "🔍",
+         "blurb": "First-pass compliance review of a snippet: flags PII/MNPI logging, missing audit trails, and unexplained decisions against internal guidelines — before it reaches a human reviewer. No code leaves the device.",
+         "input_label": "Diff / snippet to review",
+         "input_placeholder": "def check(cp, amount):\n    logging.info('client %s requested %s', cp.full_name, amount)\n    return cur + amount <= limit",
+         "output_kind": "text",
+         "sample_key": "risk_review_sample",
+         "sample_keys": [
+           {"key": "risk_review_sample", "label": "Limit-check + PII logging"}
+         ]}
+      ]
+    },
+    {
+      "id": "wealth",
+      "label": "Asset & Wealth Mgmt Eng.",
+      "icon": "💼",
+      "accent": "#2E9E8F",
+      "accent_dim": "rgba(46, 158, 143, 0.15)",
+      "tagline": "Portfolio, rebalancing, and client-API services for advisor platforms.",
+      "tabs": [
+        {"id": "tests", "label": "Unit-Test Generator", "icon": "🧪",
+         "blurb": "Paste a portfolio helper — drift, weighting, or rebalance math — and get a pytest suite that pins the numbers, including the floating-point money edge cases. Client data never enters the demo; only your code does.",
+         "input_label": "Function / module to test",
+         "input_placeholder": "def drift(current_weight, target_weight):\n    return current_weight - target_weight",
+         "output_kind": "text",
+         "sample_key": "wealth_tests_sample",
+         "sample_keys": [
+           {"key": "wealth_tests_sample", "label": "Portfolio drift"}
+         ]},
+        {"id": "docs", "label": "Client-API Doc Writer", "icon": "📝",
+         "blurb": "Generate advisor-facing Markdown docs for a portfolio or rebalance endpoint — request/response shapes and an example call. Speeds integration for the advisor platform team; runs on the local NPU.",
+         "input_label": "Route / handler source",
+         "input_placeholder": "@app.post('/rebalance')\ndef rebalance_route():\n    body = request.get_json(force=True) or {}\n    ...",
+         "output_kind": "text",
+         "sample_key": "wealth_docs_sample",
+         "sample_keys": [
+           {"key": "wealth_docs_sample", "label": "/rebalance route"}
+         ]},
+        {"id": "review", "label": "Code Review & Compliance", "icon": "🔍",
+         "blurb": "First-pass review of a snippet against internal guidelines — money precision (no binary floats for cash), input validation, and suitability checks — before a human reviewer signs off. Augmentation, not automation.",
+         "input_label": "Diff / snippet to review",
+         "input_placeholder": "def fee(aum):\n    return aum * 0.0125   # annual advisory fee, float math on money",
+         "output_kind": "text",
+         "sample_key": "wealth_review_sample",
+         "sample_keys": [
+           {"key": "wealth_review_sample", "label": "Advisory-fee calc"}
+         ]}
+      ]
+    }
+  ]
+}

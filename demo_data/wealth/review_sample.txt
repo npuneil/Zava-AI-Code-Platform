@@ -1,0 +1,2 @@
+def fee(aum):
+    return aum * 0.0125   # annual advisory fee

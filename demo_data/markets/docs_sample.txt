@@ -1,0 +1,9 @@
+@app.post('/book')
+def book():
+    body = request.get_json(force=True) or {}
+    err = validate_trade(body)
+    if err:
+        return jsonify({'error': err}), 400
+    out = build_booking(body)   # notional, T+2 settlement, status
+    store.add(out)
+    return jsonify(out)

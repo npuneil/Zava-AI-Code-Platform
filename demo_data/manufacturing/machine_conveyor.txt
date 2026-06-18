@@ -1,0 +1,1 @@
+Conveyor-01: motor amps creeping up, belt-tracking sensor flagged twice on first shift. Walk me through a Surface-side analysis and prescribe an action.

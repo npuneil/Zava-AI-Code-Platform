@@ -1,0 +1,2 @@
+def drift(current_weight, target_weight):
+    return current_weight - target_weight

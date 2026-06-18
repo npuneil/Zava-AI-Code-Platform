@@ -1,0 +1,1 @@
+Conveyor belt is mistracking to the right at the head pulley — third time today. Motor amps are 6% above baseline and the take-up has drifted 8mm. Walk me through it before I call for a millwright.

@@ -1,0 +1,1 @@
+CNC mill spindle temperature climbing past 78C and vibration on the X-axis bearing is up 18% versus baseline. I'm at the panel — walk me through the safe diagnostic steps and what to inspect first.
